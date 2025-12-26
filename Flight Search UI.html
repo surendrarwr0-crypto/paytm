@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flight Search UI</title>
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#f2f5f7;
+  padding:40px;
+}
+
+.flight-box{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Trip Type */
+.trip-type{
+  margin-bottom:15px;
+}
+.trip-type label{
+  margin-right:20px;
+  font-weight:600;
+}
+
+/* Main Row */
+.flight-row{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.field{
+  min-width:140px;
+}
+
+.field span{
+  display:block;
+  font-size:13px;
+  color:#777;
+}
+
+.field strong{
+  font-size:16px;
+}
+
+.field a{
+  color:#00aaff;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.swap{
+  font-size:22px;
+  color:#00aaff;
+  cursor:pointer;
+}
+
+.search-btn{
+  background:#00aaff;
+  color:#fff;
+  border:none;
+  padding:14px 22px;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* Special Fare */
+.fare-row{
+  display:flex;
+  gap:15px;
+  margin-top:20px;
+}
+
+.fare{
+  border:1px solid #ddd;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.fare small{
+  color:#777;
+}
+
+.fare.active{
+  background:#00aaff;
+  color:#fff;
+  border-color:#00aaff;
+}
+
+/*   end here  */
+
+
+
+.search-box{
+  width:360px;
+  background:#fff;
+  border:2px solid #00aaff;
+  border-radius:12px;
+  position:relative;
+}
+
+.label{
+  display:block;
+  padding:12px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.input{
+  width:100%;
+  border:none;
+  padding:0 12px 12px;
+  font-size:18px;
+  outline:none;
+}
+
+/* Dropdown */
+.dropdown{
+  border-top:1px solid #ddd;
+  max-height:280px;
+  overflow-y:auto;
+}
+
+.dropdown-title{
+  background:#f6fbff;
+  padding:10px 12px;
+  font-weight:700;
+}
+
+/* City Row */
+.city{
+  display:flex;
+  align-items:center;
+  padding:12px;
+  cursor:pointer;
+}
+
+.city:hover{
+  background:#f2f9ff;
+}
+
+.icon{
+  font-size:20px;
+  margin-right:12px;
+}
+
+.city-info{
+  flex:1;
+}
+
+.city-info strong{
+  display:block;
+  font-size:16px;
+}
+
+.city-info small{
+  color:#777;
+  font-size:13px;
+}
+
+.code{
+  font-weight:700;
+  color:#666;
+}
+
+</style>
+
+
+</head>
+<body>
+
+<div class="flight-box">
+
+  <!-- Trip Type -->
+  <div class="trip-type">
+    <label><input type="radio" checked> One Way</label>
+    <label><input type="radio"> Round Trip</label>
+  </div>
+
+  <!-- Main Row -->
+  <div class="flight-row">
+
+    <div class="field">
+      <span>From</span>
+      <strong>Delhi (DEL)</strong>
+    </div>
+
+    <div class="swap">⇄</div>
+
+    <div class="field">
+      <span>To</span>
+      <strong>Mumbai (BOM)</strong>
+    </div>
+
+    <div class="field">
+      <span>Depart</span>
+      <strong>Thu, 18 Dec 25</strong>
+    </div>
+
+    <div class="field">
+      <span>Return</span>
+      <a href="#">Add Return</a>
+    </div>
+
+    <div class="field">
+      <span>Passenger & Class</span>
+      <strong>1 Traveller, Economy</strong>
+    </div>
+
+    <button class="search-btn">Search Flights</button>
+
+  </div>
+
+  <!-- Special Fares -->
+  <div class="fare-row">
+    <span class="fare">Armed Forces<br><small>Up to ₹600 off</small></span>
+    <span class="fare">Student<br><small>Extra Baggage</small></span>
+    <span class="fare active">Senior Citizen<br><small>Up to ₹600 off</small></span>
+  </div>
+
+</div>
+
+
+<!-- end here -->
+
+
+<div class="search-box">
+
+  <label class="label">From</label>
+  <input type="text" placeholder="Source" class="input">
+
+  <!-- Dropdown -->
+  <div class="dropdown">
+
+    <div class="dropdown-title">Popular Cities</div>
+
+    <div class="city">
+      <span class="icon">📍</span>
+      <div class="city-info">
+        <strong>Delhi</strong>
+        <small>Indira Gandhi Airport</small>
+      </div>
+      <span class="code">DEL</span>
+    </div>
+
+    <div class="city">
+      <span class="icon">📍</span>
+      <div class="city-info">
+        <strong>Mumbai</strong>
+        <small>Chhatrapati Shivaji Maharaj Airport</small>
+      </div>
+      <span class="code">BOM</span>
+    </div>
+
+    <div class="city">
+      <span class="icon">📍</span>
+      <div class="city-info">
+        <strong>Bengaluru</strong>
+        <small>Kempegowda Airport</small>
+      </div>
+      <span class="code">BLR</span>
+    </div>
+
+    <div class="city">
+      <span class="icon">📍</span>
+      <div class="city-info">
+        <strong>Hyderabad</strong>
+        <small>Rajiv Gandhi Airport</small>
+      </div>
+      <span class="code">HYD</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+</body>
+</html>
